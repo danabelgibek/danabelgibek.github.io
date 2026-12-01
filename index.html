@@ -4,283 +4,295 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dana Belgibek, Data Science Portfolio</title>
-<meta name="description" content="Data science portfolio of Dana Belgibek, 3rd-year Data Science student at SDU University: student dropout prediction, music popularity regression, Almaty housing prices.">
+<meta name="description" content="Interactive data science portfolio of Dana Belgibek, Data Science student at SDU University, Almaty.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Public+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --paper:#ffffff; --ink:#1b2433; --muted:#5b6472; --accent:#1f6f8b; --accent-dark:#16506a;
-    --tint:#eef4f7; --rule:#e2e6eb; --amber:#b7791f;
-    --display:"Bricolage Grotesque", "Segoe UI", sans-serif;
-    --body:"Public Sans", "Segoe UI", sans-serif;
+    --bg:#f5f6f8; --paper:#ffffff; --ink:#20242c; --muted:#5d6472; --line:#dfe3e8;
+    --blue:#4c6fbf; --violet:#7b61c9; --teal:#2a9d8f; --coral:#e76f51; --yellow:#e9c46a; --green:#6a994e;
+    --font:"Plus Jakarta Sans","Segoe UI",sans-serif;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--body)}
-  a{color:var(--accent);text-underline-offset:3px}
-  a:hover{color:var(--accent-dark)}
-  :focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:2px}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--font);
+       background-image:linear-gradient(#e9ecf0 1px,transparent 1px),linear-gradient(90deg,#e9ecf0 1px,transparent 1px);
+       background-size:28px 28px}
+  body.locked{overflow:hidden}
+  a{color:var(--blue)}
+  :focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:4px}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 24px}
 
-  header.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
-  header.top .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
-  .brand{font:700 18px var(--display);color:var(--ink);text-decoration:none}
-  nav a{margin-left:22px;color:var(--ink);text-decoration:none;font-size:15px}
-  nav a:hover{color:var(--accent)}
+  /* navigation */
+  .nav{position:sticky;top:0;z-index:20;background:rgba(245,246,248,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .logo{font-weight:800;color:var(--ink);text-decoration:none;font-size:17px;white-space:nowrap}
+  .nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+  .nav ul a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
+  .nav ul a:hover{color:var(--blue)}
 
-  .hero{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;padding:72px 0 56px}
-  h1{font:700 clamp(40px,6vw,64px)/1.02 var(--display);letter-spacing:-.02em;margin:0 0 18px}
-  .lead{font-size:20px;line-height:1.5;max-width:34em;margin:0 0 26px}
-  .links{display:flex;flex-wrap:wrap;gap:12px}
-  .btn{display:inline-block;padding:10px 18px;border-radius:6px;border:1.5px solid var(--accent);font-weight:600;font-size:15px;text-decoration:none}
-  .btn.primary{background:var(--accent);color:#fff}
-  .btn.primary:hover{background:var(--accent-dark);border-color:var(--accent-dark);color:#fff}
-  figure.hero-fig{margin:0}
-  .hero-plot{width:100%;height:auto;background:var(--tint);border-radius:10px}
-  .hero-plot circle{fill:var(--accent);fill-opacity:.32}
-  .hero-fig figcaption{font-size:14px;color:var(--muted);margin-top:10px}
+  /* intro */
+  .intro{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;padding:44px 0 8px}
+  .intro h1{font-size:clamp(34px,5vw,58px);line-height:1.02;font-weight:800;letter-spacing:-.025em;margin:0 0 10px}
+  .intro .headline{font-size:clamp(18px,2.2vw,24px);font-weight:600;margin:0 0 6px}
+  .intro .sub{color:var(--muted);max-width:36em;margin:0}
+  .hint{color:var(--muted);font-size:14px;max-width:17em;text-align:right;margin:0}
 
-  section{padding:64px 0;border-top:1px solid var(--rule)}
-  h2{font:700 34px/1.15 var(--display);letter-spacing:-.01em;margin:0 0 8px}
-  h2 + .skills, h2 + .two{margin-top:28px}
-  .section-intro{color:var(--muted);max-width:40em;margin:0 0 36px}
+  /* composition */
+  #projects{scroll-margin-top:70px}
+  .stage{position:relative;aspect-ratio:1200/780;margin:10px 0 30px}
+  #links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+  .link path{fill:none;stroke:var(--c);stroke-width:2;stroke-dasharray:5 5;opacity:.7;transition:opacity .2s,stroke-width .2s}
+  .link circle{fill:#fff;stroke:var(--c);stroke-width:2}
+  .link.hot path{opacity:1;stroke-width:2.6;stroke-dasharray:none}
 
-  .project{display:grid;grid-template-columns:1fr 1.05fr;gap:44px;padding:40px 0;border-top:1px solid var(--rule)}
-  .project:first-of-type{border-top:0;padding-top:8px}
-  .project h3{font:700 26px/1.2 var(--display);margin:0 0 6px}
-  .tools{color:var(--muted);font-size:15px;margin:0 0 18px}
-  .result{background:var(--tint);border-left:4px solid var(--accent);padding:12px 16px;margin:0 0 18px;font-weight:600}
-  dl{margin:0 0 18px}
-  dt{font-weight:600;margin-top:10px}
-  dd{margin:2px 0 0}
-  .project figure{margin:0}
-  .project img{width:100%;height:auto;border:1px solid var(--rule);border-radius:8px;background:#fff}
-  .project figcaption{font-size:14px;color:var(--muted);margin-top:8px}
-  .project.erd img{max-height:520px;object-fit:contain}
+  .piece{position:absolute;z-index:2;display:block;color:inherit;text-decoration:none;border-radius:18px;
+         background:var(--paper);border:1px solid var(--line);box-shadow:0 10px 30px -18px rgba(32,36,44,.35);
+         padding:10px;transition:transform .25s ease,box-shadow .25s ease;animation:float 8s ease-in-out infinite;animation-delay:var(--delay)}
+  .piece .chart{width:100%;height:100%;display:block}
+  .piece:hover,.piece:focus-visible,.piece.hot{transform:scale(1.045) rotate(var(--r,0deg));animation-play-state:paused;
+         box-shadow:0 0 0 2px var(--c),0 22px 40px -18px var(--c);z-index:4}
+  @keyframes float{0%,100%{translate:0 0}50%{translate:0 -7px}}
+  .piece-krishakz{left:1%;top:3%;width:34%;height:42%;--r:-1deg}
+  .piece-mama{left:37.5%;top:0;width:12%;height:24%;--r:2deg}
+  .piece-volleyball{left:66%;top:1%;width:29%;height:29%;--r:1deg}
+  .piece-dropout{left:2%;top:52%;width:28%;height:38%;--r:1.5deg}
+  .piece-cruise{left:33%;top:72%;width:34%;height:27%;--r:-1deg}
+  .piece-lastfm{left:69.5%;top:40%;width:30%;height:42%;--r:-1.5deg}
 
-  .two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-  .card{border:1px solid var(--rule);border-radius:8px;padding:22px}
-  .card h3{font:700 21px var(--display);margin:0 0 8px}
-  .card p{margin:0 0 10px}
+  .tip{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translate(-50%,6px);width:250px;
+       background:var(--ink);color:#fff;border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.45;
+       opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:6}
+  .tip strong{display:block;font-size:15px;margin-bottom:3px}
+  .tip span{display:block;color:#d6dae2}
+  .tip em{display:inline-block;margin-top:8px;font-style:normal;font-weight:600;color:#fff;border-bottom:2px solid var(--c)}
+  .piece:hover .tip,.piece:focus-visible .tip{opacity:1;transform:translate(-50%,0)}
+  .piece-mama .tip,.piece-krishakz .tip,.piece-volleyball .tip{bottom:auto;top:calc(100% + 10px);transform:translate(-50%,-6px)}
+  .piece-mama:hover .tip,.piece-krishakz:hover .tip,.piece-volleyball:hover .tip,
+  .piece-mama:focus-visible .tip,.piece-krishakz:focus-visible .tip,.piece-volleyball:focus-visible .tip{transform:translate(-50%,0)}
 
-  .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-  .skills h3{font:700 19px var(--display);margin:0 0 6px}
-  .skills p{margin:0;color:var(--ink)}
+  /* chart styling */
+  .chart text{font-family:var(--font)}
+  .chart .lab{font-size:11px;fill:var(--muted)}
+  .chart .val{font-size:11px;font-weight:700;fill:var(--ink)}
+  .chart .pie-val{font-size:15px;font-weight:800;fill:#fff}
+  .chart .axis{stroke:#9aa1ad;stroke-width:1.2}
+  .chart .grid{stroke:#eceff3;stroke-width:1}
+  .chart .dot{fill:var(--violet);fill-opacity:.55}
+  .chart .trend{stroke:var(--coral);stroke-width:2.5;stroke-dasharray:6 4}
+  .chart .glass{fill:#fff;fill-opacity:.25}
+  .chart .rim{fill:none;stroke:#3d4350;stroke-width:9}
+  .chart .handle{stroke:#3d4350;stroke-width:14;stroke-linecap:round}
+  .chart .area{fill:var(--teal);fill-opacity:.12}
+  .chart .ln{fill:none;stroke:var(--teal);stroke-width:3;stroke-linejoin:round}
+  .chart .pt{fill:#fff;stroke:var(--teal);stroke-width:2.5}
+  .chart .rel{stroke:#b9a14a;stroke-width:2;stroke-dasharray:4 3}
+  .chart .tbl{fill:#fff;stroke:#d9b544;stroke-width:1.6}
+  .chart .tbl-head{fill:var(--yellow)}
+  .chart .phone{fill:#2e3440}
+  .chart .screen{fill:#eef6ea}
+  .chart .heart{fill:var(--coral)}
+  .chart .bar-ui{fill:var(--green);fill-opacity:.55}
+  .chart .btn-ui{fill:#4c566a}
+  .bar rect,.bar polygon{transform-box:fill-box;transform-origin:bottom;animation:grow .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}
+  @keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 
-  .card-h{font:700 21px var(--display);margin:0 0 10px}
-  * + .card-h{margin-top:28px}
-  ul.plain{padding-left:20px;margin:0}
-  ul.plain li{margin:6px 0}
+  /* central projects table: the "database" every chart links to */
+  .db{position:absolute;left:37%;top:27%;width:30%;z-index:3;background:var(--paper);border:1px solid var(--line);
+      border-radius:16px;box-shadow:0 16px 40px -24px rgba(32,36,44,.45);overflow:hidden}
+  .db caption{caption-side:top;text-align:left;padding:10px 12px 6px;font-weight:700;font-size:14px;color:var(--muted)}
+  .db caption code{font:600 13px ui-monospace,Menlo,monospace;color:var(--ink);background:#f0f2f5;padding:2px 6px;border-radius:5px}
+  .db table{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.35}
+  .db th{text-align:left;font-weight:600;color:var(--muted);padding:5px 10px;border-bottom:1px solid var(--line);background:#fafbfc}
+  .db td{padding:6px 10px;border-bottom:1px solid #eff1f4;vertical-align:top}
+  .db tr:last-child td{border-bottom:0}
+  .db td a{color:var(--ink);font-weight:600;text-decoration:none}
+  .db td a:hover{text-decoration:underline}
+  .db tr.hot td{background:#f3f5fb}
+  .key{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:7px}
+
+  /* sections */
+  section.block{padding:72px 0;border-top:1px solid var(--line);scroll-margin-top:60px}
+  section.block h2{font-size:34px;font-weight:800;letter-spacing:-.02em;margin:0 0 22px}
+  .about{display:grid;grid-template-columns:1.3fr 1fr;gap:40px}
+  .about p{max-width:40em;margin:0 0 14px}
+  .panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px 24px}
+  .panel h3{margin:0 0 8px;font-size:17px}
+  .panel h3:not(:first-child){margin-top:20px}
+  .panel p,.panel ul{margin:0;color:var(--ink)}
+  .panel ul{padding-left:18px}
+  .panel li{margin:4px 0}
   .muted{color:var(--muted)}
 
-  footer{border-top:1px solid var(--rule);padding:48px 0 64px}
-  footer h2{margin-bottom:14px}
+  .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .skill-group{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px;border-top:4px solid var(--c)}
+  .skill-group h3{margin:0 0 12px;font-size:16px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tags span{background:#f2f4f7;border-radius:999px;padding:5px 12px;font-size:14px;font-weight:500}
 
-  @media (max-width:860px){
-    .hero,.project,.two{grid-template-columns:1fr;gap:28px}
+  .contact{text-align:left}
+  .contact p{max-width:34em;color:var(--muted)}
+  .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+  .btn{display:inline-block;padding:10px 18px;border-radius:10px;border:1.5px solid var(--blue);font-weight:600;font-size:15px;text-decoration:none;color:var(--blue);background:#fff}
+  .btn:hover{background:#eef2fb}
+  .btn.primary{background:var(--blue);color:#fff}
+  .btn.primary:hover{background:#3d5ca3}
+  footer{padding:28px 0 40px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+
+  /* project page */
+  .project{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto}
+  .project[hidden]{display:none}
+  .project-bar{position:sticky;top:0;z-index:2;background:rgba(245,246,248,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .project-bar .wrap{display:flex;align-items:center;height:60px}
+  #back{font:600 15px var(--font);background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:8px 16px;cursor:pointer;color:var(--ink)}
+  #back:hover{border-color:var(--blue);color:var(--blue)}
+  .p-head{padding:40px 0 10px;border-bottom:4px solid var(--c);margin-bottom:28px}
+  .p-head h2{font-size:clamp(30px,4vw,46px);font-weight:800;letter-spacing:-.02em;margin:0 0 6px}
+  .p-tools{color:var(--muted);margin:0 0 12px}
+  .p-overview{font-size:18px;max-width:44em;margin:0 0 18px}
+  .p-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding-bottom:60px}
+  .p-sec{margin-bottom:24px}
+  .p-sec h3{font-size:18px;margin:0 0 6px}
+  .p-sec p{margin:0;max-width:40em}
+  .p-sec ul{margin:0;padding-left:20px}
+  .p-sec li{margin:5px 0}
+  .facts{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}
+  .facts dt{font-weight:600}
+  .facts dd{margin:0}
+  .limits{background:#fff6ec;border:1px solid #f1d2b0;border-radius:12px;padding:14px 18px}
+  .p-links{display:flex;flex-wrap:wrap;gap:10px}
+  .p-visuals{display:flex;flex-direction:column;gap:22px}
+  .p-chart,.p-img{margin:0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+  .p-chart{border-top:4px solid var(--c)}
+  .p-chart .chart{width:100%;height:auto}
+  .p-img img{width:100%;height:auto;display:block;border-radius:8px}
+  .p-img figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+
+  /* tablet and mobile: the composition becomes a clean grid */
+  @media (max-width:900px){
+    .intro{flex-direction:column;align-items:flex-start}
+    .hint{text-align:left}
+    .stage{aspect-ratio:auto;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .piece,.db{position:relative;left:auto;top:auto;width:auto;height:auto}
+    .db{grid-column:1/-1;order:-1}
+    .piece{animation:none}
+    .piece .chart{height:auto;max-height:260px}
+    .piece-mama{max-width:none}
+    .tip{position:static;transform:none;opacity:1;width:auto;background:none;color:var(--ink);padding:6px 4px 0;font-size:13px}
+    .tip span{color:var(--muted)}
+    .tip em{color:var(--blue)}
+    #links{display:none}
+    .about,.p-grid{grid-template-columns:1fr}
     .skills{grid-template-columns:1fr 1fr}
-    nav a{margin-left:14px;font-size:14px}
-    .hero{padding-top:40px}
   }
-  @media (max-width:520px){
+  @media (max-width:560px){
+    .stage{grid-template-columns:1fr}
     .skills{grid-template-columns:1fr}
-    nav .opt{display:none}
-    body{font-size:16px}
+    .nav ul{gap:14px}
+    .nav ul a{font-size:14px}
+    .db td:nth-child(2),.db th:nth-child(2){display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .piece{animation:none}
+    .bar rect,.bar polygon{animation:none}
+    .piece,.tip{transition:none}
   }
 </style>
 </head>
 <body>
 
-<header class="top">
+<nav class="nav" aria-label="Main">
   <div class="wrap">
-    <a class="brand" href="#">Dana Belgibek</a>
-    <nav aria-label="Sections">
-      <a href="#projects">Projects</a>
-      <a href="#skills" class="opt">Skills</a>
-      <a href="#experience" class="opt">Experience</a>
-      <a href="#contact">Contact</a>
-    </nav>
+    <a class="logo" href="#top">Dana Belgibek</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
   </div>
-</header>
+</nav>
 
-<main class="wrap">
-  <div class="hero">
+<main id="top" class="wrap">
+  <div class="intro">
     <div>
       <h1>Dana Belgibek</h1>
-      <p class="lead">I am a third-year Data Science student at SDU University in Almaty. I collect real data myself, through APIs and web scraping, and turn it into models and clear answers: who is at risk, what drives a price, what really makes something popular.</p>
-      <div class="links">
-        <a class="btn primary" href="#projects">See my projects</a>
-        <a class="btn" href="https://github.com/danabelgibek">GitHub</a>
-        <a class="btn" href="https://www.linkedin.com/in/dana-belgibek-6292aa1a6/">LinkedIn</a>
-      </div>
+      <p class="headline">Exploring data. Finding patterns. Creating insights.</p>
+      <p class="sub">Data Science student at SDU University, passionate about analytics, statistics, machine learning and data visualization.</p>
     </div>
-    <figure class="hero-fig">
-      <svg class="hero-plot" viewBox="0 0 640 440" role="img" aria-label="Scatter plot of 900 Almaty apartments: floor area against price, both on log scales. Price rises steadily with area."><circle cx="385.1" cy="194.2" r="2.6"/><circle cx="201.6" cy="257.0" r="2.6"/><circle cx="331.8" cy="200.0" r="2.6"/><circle cx="207.0" cy="266.4" r="2.6"/><circle cx="328.9" cy="204.2" r="2.6"/><circle cx="196.1" cy="242.9" r="2.6"/><circle cx="310.2" cy="214.0" r="2.6"/><circle cx="306.9" cy="188.4" r="2.6"/><circle cx="324.4" cy="257.0" r="2.6"/><circle cx="152.4" cy="266.4" r="2.6"/><circle cx="50.6" cy="314.5" r="2.6"/><circle cx="381.2" cy="234.3" r="2.6"/><circle cx="326.8" cy="226.7" r="2.6"/><circle cx="212.3" cy="252.7" r="2.6"/><circle cx="296.8" cy="252.7" r="2.6"/><circle cx="319.7" cy="226.7" r="2.6"/><circle cx="241.4" cy="261.5" r="2.6"/><circle cx="419.6" cy="208.6" r="2.6"/><circle cx="278.6" cy="188.2" r="2.6"/><circle cx="153.1" cy="288.3" r="2.6"/><circle cx="426.8" cy="202.1" r="2.6"/><circle cx="67.9" cy="325.0" r="2.6"/><circle cx="159.2" cy="286.6" r="2.6"/><circle cx="270.1" cy="246.7" r="2.6"/><circle cx="212.3" cy="266.4" r="2.6"/><circle cx="300.2" cy="244.8" r="2.6"/><circle cx="328.9" cy="172.5" r="2.6"/><circle cx="227.4" cy="253.7" r="2.6"/><circle cx="296.8" cy="246.7" r="2.6"/><circle cx="340.4" cy="226.7" r="2.6"/><circle cx="347.4" cy="233.5" r="2.6"/><circle cx="232.2" cy="271.6" r="2.6"/><circle cx="313.8" cy="231.2" r="2.6"/><circle cx="300.2" cy="232.7" r="2.6"/><circle cx="263.3" cy="257.0" r="2.6"/><circle cx="530.2" cy="103.6" r="2.6"/><circle cx="232.2" cy="299.2" r="2.6"/><circle cx="212.3" cy="286.6" r="2.6"/><circle cx="260.9" cy="211.0" r="2.6"/><circle cx="334.7" cy="204.2" r="2.6"/><circle cx="310.2" cy="234.3" r="2.6"/><circle cx="298.5" cy="252.7" r="2.6"/><circle cx="340.4" cy="198.0" r="2.6"/><circle cx="367.3" cy="204.2" r="2.6"/><circle cx="222.5" cy="271.6" r="2.6"/><circle cx="310.2" cy="223.8" r="2.6"/><circle cx="224.9" cy="266.4" r="2.6"/><circle cx="97.0" cy="325.0" r="2.6"/><circle cx="369.3" cy="207.5" r="2.6"/><circle cx="544.6" cy="95.9" r="2.6"/><circle cx="263.7" cy="274.4" r="2.6"/><circle cx="319.7" cy="243.1" r="2.6"/><circle cx="326.2" cy="265.2" r="2.6"/><circle cx="78.1" cy="333.9" r="2.6"/><circle cx="328.9" cy="214.6" r="2.6"/><circle cx="172.2" cy="283.3" r="2.6"/><circle cx="286.1" cy="226.7" r="2.6"/><circle cx="319.7" cy="246.7" r="2.6"/><circle cx="385.8" cy="234.3" r="2.6"/><circle cx="110.2" cy="293.5" r="2.6"/><circle cx="178.5" cy="295.4" r="2.6"/><circle cx="130.4" cy="299.2" r="2.6"/><circle cx="457.8" cy="232.4" r="2.6"/><circle cx="147.5" cy="277.2" r="2.6"/><circle cx="165.8" cy="286.6" r="2.6"/><circle cx="188.0" cy="252.7" r="2.6"/><circle cx="296.8" cy="246.7" r="2.6"/><circle cx="239.6" cy="263.9" r="2.6"/><circle cx="235.0" cy="246.7" r="2.6"/><circle cx="390.5" cy="156.9" r="2.6"/><circle cx="270.9" cy="228.1" r="2.6"/><circle cx="325.9" cy="242.0" r="2.6"/><circle cx="258.8" cy="257.0" r="2.6"/><circle cx="170.3" cy="278.7" r="2.6"/><circle cx="306.9" cy="249.6" r="2.6"/><circle cx="227.4" cy="255.9" r="2.6"/><circle cx="294.3" cy="242.9" r="2.6"/><circle cx="284.6" cy="259.2" r="2.6"/><circle cx="234.5" cy="262.7" r="2.6"/><circle cx="267.8" cy="252.7" r="2.6"/><circle cx="289.7" cy="255.9" r="2.6"/><circle cx="201.1" cy="277.2" r="2.6"/><circle cx="306.6" cy="229.6" r="2.6"/><circle cx="337.6" cy="229.6" r="2.6"/><circle cx="495.8" cy="120.2" r="2.6"/><circle cx="172.2" cy="271.6" r="2.6"/><circle cx="310.5" cy="239.4" r="2.6"/><circle cx="293.3" cy="231.2" r="2.6"/><circle cx="172.2" cy="277.2" r="2.6"/><circle cx="372.7" cy="192.4" r="2.6"/><circle cx="289.7" cy="246.7" r="2.6"/><circle cx="344.1" cy="215.8" r="2.6"/><circle cx="344.1" cy="218.4" r="2.6"/><circle cx="282.4" cy="257.0" r="2.6"/><circle cx="289.7" cy="266.4" r="2.6"/><circle cx="384.9" cy="187.9" r="2.6"/><circle cx="274.8" cy="249.0" r="2.6"/><circle cx="390.3" cy="190.5" r="2.6"/><circle cx="411.3" cy="176.1" r="2.6"/><circle cx="343.2" cy="233.5" r="2.6"/><circle cx="343.2" cy="242.9" r="2.6"/><circle cx="300.2" cy="219.7" r="2.6"/><circle cx="152.4" cy="263.9" r="2.6"/><circle cx="236.8" cy="280.8" r="2.6"/><circle cx="413.3" cy="184.6" r="2.6"/><circle cx="178.5" cy="237.7" r="2.6"/><circle cx="227.4" cy="243.9" r="2.6"/><circle cx="67.9" cy="309.8" r="2.6"/><circle cx="416.7" cy="187.6" r="2.6"/><circle cx="426.8" cy="125.5" r="2.6"/><circle cx="323.1" cy="252.7" r="2.6"/><circle cx="214.4" cy="262.5" r="2.6"/><circle cx="286.1" cy="223.1" r="2.6"/><circle cx="212.3" cy="259.2" r="2.6"/><circle cx="222.5" cy="242.6" r="2.6"/><circle cx="274.8" cy="249.6" r="2.6"/><circle cx="343.2" cy="226.7" r="2.6"/><circle cx="369.6" cy="169.1" r="2.6"/><circle cx="565.4" cy="87.9" r="2.6"/><circle cx="34.1" cy="310.3" r="2.6"/><circle cx="322.8" cy="236.0" r="2.6"/><circle cx="189.2" cy="284.9" r="2.6"/><circle cx="296.8" cy="226.7" r="2.6"/><circle cx="368.6" cy="200.0" r="2.6"/><circle cx="212.3" cy="263.9" r="2.6"/><circle cx="328.9" cy="203.3" r="2.6"/><circle cx="435.9" cy="162.8" r="2.6"/><circle cx="190.4" cy="275.8" r="2.6"/><circle cx="298.5" cy="228.4" r="2.6"/><circle cx="417.3" cy="165.9" r="2.6"/><circle cx="241.4" cy="261.5" r="2.6"/><circle cx="392.5" cy="197.1" r="2.6"/><circle cx="416.9" cy="187.1" r="2.6"/><circle cx="303.6" cy="257.0" r="2.6"/><circle cx="415.1" cy="187.9" r="2.6"/><circle cx="222.5" cy="291.7" r="2.6"/><circle cx="245.9" cy="231.2" r="2.6"/><circle cx="376.1" cy="176.1" r="2.6"/><circle cx="310.2" cy="245.7" r="2.6"/><circle cx="331.5" cy="237.7" r="2.6"/><circle cx="303.6" cy="246.7" r="2.6"/><circle cx="343.2" cy="190.1" r="2.6"/><circle cx="388.0" cy="187.9" r="2.6"/><circle cx="433.5" cy="148.9" r="2.6"/><circle cx="296.8" cy="232.7" r="2.6"/><circle cx="386.2" cy="223.8" r="2.6"/><circle cx="313.4" cy="257.0" r="2.6"/><circle cx="159.2" cy="286.6" r="2.6"/><circle cx="343.2" cy="246.7" r="2.6"/><circle cx="381.2" cy="202.1" r="2.6"/><circle cx="329.5" cy="239.4" r="2.6"/><circle cx="184.5" cy="269.0" r="2.6"/><circle cx="87.8" cy="344.1" r="2.6"/><circle cx="313.4" cy="252.7" r="2.6"/><circle cx="221.5" cy="283.3" r="2.6"/><circle cx="413.3" cy="172.5" r="2.6"/><circle cx="361.8" cy="226.7" r="2.6"/><circle cx="403.2" cy="146.5" r="2.6"/><circle cx="608.5" cy="99.6" r="2.6"/><circle cx="204.9" cy="257.0" r="2.6"/><circle cx="97.0" cy="344.1" r="2.6"/><circle cx="501.1" cy="135.2" r="2.6"/><circle cx="296.8" cy="248.6" r="2.6"/><circle cx="296.8" cy="198.1" r="2.6"/><circle cx="293.3" cy="239.4" r="2.6"/><circle cx="281.3" cy="236.8" r="2.6"/><circle cx="347.1" cy="216.5" r="2.6"/><circle cx="467.2" cy="153.6" r="2.6"/><circle cx="212.3" cy="252.7" r="2.6"/><circle cx="245.9" cy="221.0" r="2.6"/><circle cx="213.9" cy="278.7" r="2.6"/><circle cx="381.2" cy="201.1" r="2.6"/><circle cx="547.5" cy="84.6" r="2.6"/><circle cx="306.9" cy="236.0" r="2.6"/><circle cx="222.5" cy="269.0" r="2.6"/><circle cx="262.9" cy="284.9" r="2.6"/><circle cx="328.9" cy="241.1" r="2.6"/><circle cx="313.4" cy="252.7" r="2.6"/><circle cx="348.7" cy="223.8" r="2.6"/><circle cx="356.7" cy="212.1" r="2.6"/><circle cx="78.1" cy="309.8" r="2.6"/><circle cx="344.9" cy="239.4" r="2.6"/><circle cx="228.8" cy="248.6" r="2.6"/><circle cx="381.2" cy="202.1" r="2.6"/><circle cx="258.8" cy="229.6" r="2.6"/><circle cx="262.9" cy="261.5" r="2.6"/><circle cx="245.9" cy="226.7" r="2.6"/><circle cx="318.5" cy="241.1" r="2.6"/><circle cx="382.6" cy="202.1" r="2.6"/><circle cx="172.2" cy="280.2" r="2.6"/><circle cx="267.0" cy="222.4" r="2.6"/><circle cx="297.8" cy="248.6" r="2.6"/><circle cx="267.0" cy="207.5" r="2.6"/><circle cx="603.8" cy="109.2" r="2.6"/><circle cx="190.4" cy="277.2" r="2.6"/><circle cx="236.8" cy="232.8" r="2.6"/><circle cx="212.3" cy="288.3" r="2.6"/><circle cx="222.5" cy="267.7" r="2.6"/><circle cx="381.2" cy="197.1" r="2.6"/><circle cx="403.2" cy="207.5" r="2.6"/><circle cx="293.3" cy="219.7" r="2.6"/><circle cx="264.1" cy="261.5" r="2.6"/><circle cx="310.2" cy="257.0" r="2.6"/><circle cx="258.8" cy="261.5" r="2.6"/><circle cx="296.8" cy="226.7" r="2.6"/><circle cx="375.1" cy="248.6" r="2.6"/><circle cx="383.5" cy="164.0" r="2.6"/><circle cx="254.6" cy="263.9" r="2.6"/><circle cx="388.0" cy="219.0" r="2.6"/><circle cx="222.5" cy="286.6" r="2.6"/><circle cx="303.6" cy="244.8" r="2.6"/><circle cx="399.0" cy="202.1" r="2.6"/><circle cx="494.4" cy="138.2" r="2.6"/><circle cx="402.3" cy="204.2" r="2.6"/><circle cx="296.8" cy="248.6" r="2.6"/><circle cx="296.8" cy="252.7" r="2.6"/><circle cx="316.9" cy="246.7" r="2.6"/><circle cx="343.2" cy="171.1" r="2.6"/><circle cx="221.5" cy="248.6" r="2.6"/><circle cx="310.2" cy="262.7" r="2.6"/><circle cx="430.5" cy="165.9" r="2.6"/><circle cx="270.9" cy="241.1" r="2.6"/><circle cx="293.3" cy="231.2" r="2.6"/><circle cx="334.7" cy="209.8" r="2.6"/><circle cx="286.1" cy="249.6" r="2.6"/><circle cx="340.4" cy="196.1" r="2.6"/><circle cx="346.0" cy="241.1" r="2.6"/><circle cx="290.8" cy="238.5" r="2.6"/><circle cx="315.0" cy="219.7" r="2.6"/><circle cx="212.3" cy="259.2" r="2.6"/><circle cx="217.4" cy="297.3" r="2.6"/><circle cx="359.3" cy="187.9" r="2.6"/><circle cx="373.7" cy="226.7" r="2.6"/><circle cx="267.0" cy="232.7" r="2.6"/><circle cx="385.8" cy="205.7" r="2.6"/><circle cx="211.8" cy="234.3" r="2.6"/><circle cx="92.5" cy="293.5" r="2.6"/><circle cx="232.2" cy="257.0" r="2.6"/><circle cx="130.4" cy="327.8" r="2.6"/><circle cx="232.2" cy="252.7" r="2.6"/><circle cx="395.7" cy="184.6" r="2.6"/><circle cx="178.5" cy="275.8" r="2.6"/><circle cx="328.9" cy="200.5" r="2.6"/><circle cx="296.8" cy="239.4" r="2.6"/><circle cx="235.0" cy="226.7" r="2.6"/><circle cx="415.3" cy="148.9" r="2.6"/><circle cx="296.8" cy="201.1" r="2.6"/><circle cx="495.8" cy="129.2" r="2.6"/><circle cx="501.7" cy="211.0" r="2.6"/><circle cx="297.1" cy="229.9" r="2.6"/><circle cx="328.9" cy="162.8" r="2.6"/><circle cx="369.3" cy="202.1" r="2.6"/><circle cx="258.8" cy="213.5" r="2.6"/><circle cx="227.4" cy="281.8" r="2.6"/><circle cx="346.0" cy="252.7" r="2.6"/><circle cx="178.5" cy="269.0" r="2.6"/><circle cx="381.2" cy="216.8" r="2.6"/><circle cx="331.8" cy="250.6" r="2.6"/><circle cx="237.3" cy="252.7" r="2.6"/><circle cx="370.8" cy="162.8" r="2.6"/><circle cx="356.7" cy="182.1" r="2.6"/><circle cx="258.8" cy="281.8" r="2.6"/><circle cx="194.4" cy="280.2" r="2.6"/><circle cx="313.4" cy="252.7" r="2.6"/><circle cx="280.9" cy="249.6" r="2.6"/><circle cx="214.9" cy="234.3" r="2.6"/><circle cx="381.2" cy="187.9" r="2.6"/><circle cx="236.8" cy="259.2" r="2.6"/><circle cx="241.4" cy="252.7" r="2.6"/><circle cx="444.6" cy="151.5" r="2.6"/><circle cx="179.1" cy="280.2" r="2.6"/><circle cx="296.8" cy="236.0" r="2.6"/><circle cx="267.0" cy="254.2" r="2.6"/><circle cx="229.8" cy="251.7" r="2.6"/><circle cx="353.5" cy="207.5" r="2.6"/><circle cx="222.5" cy="277.2" r="2.6"/><circle cx="196.1" cy="286.6" r="2.6"/><circle cx="328.9" cy="194.2" r="2.6"/><circle cx="356.7" cy="211.0" r="2.6"/><circle cx="409.3" cy="176.8" r="2.6"/><circle cx="258.8" cy="226.7" r="2.6"/><circle cx="426.8" cy="176.1" r="2.6"/><circle cx="202.7" cy="275.8" r="2.6"/><circle cx="356.7" cy="207.5" r="2.6"/><circle cx="334.7" cy="234.3" r="2.6"/><circle cx="409.3" cy="146.5" r="2.6"/><circle cx="361.8" cy="226.7" r="2.6"/><circle cx="46.0" cy="351.8" r="2.6"/><circle cx="178.5" cy="263.9" r="2.6"/><circle cx="346.0" cy="232.7" r="2.6"/><circle cx="303.6" cy="261.5" r="2.6"/><circle cx="267.0" cy="265.2" r="2.6"/><circle cx="212.3" cy="252.7" r="2.6"/><circle cx="356.7" cy="214.6" r="2.6"/><circle cx="249.4" cy="231.2" r="2.6"/><circle cx="186.9" cy="293.5" r="2.6"/><circle cx="331.8" cy="214.6" r="2.6"/><circle cx="184.5" cy="278.7" r="2.6"/><circle cx="236.8" cy="259.2" r="2.6"/><circle cx="310.2" cy="257.0" r="2.6"/><circle cx="390.3" cy="217.1" r="2.6"/><circle cx="306.9" cy="240.3" r="2.6"/><circle cx="432.3" cy="173.9" r="2.6"/><circle cx="343.2" cy="169.1" r="2.6"/><circle cx="369.3" cy="207.5" r="2.6"/><circle cx="300.9" cy="241.1" r="2.6"/><circle cx="384.7" cy="192.4" r="2.6"/><circle cx="105.9" cy="319.6" r="2.6"/><circle cx="356.7" cy="211.0" r="2.6"/><circle cx="306.9" cy="248.6" r="2.6"/><circle cx="264.1" cy="261.5" r="2.6"/><circle cx="506.2" cy="179.8" r="2.6"/><circle cx="241.4" cy="263.9" r="2.6"/><circle cx="289.7" cy="229.6" r="2.6"/><circle cx="313.4" cy="209.8" r="2.6"/><circle cx="545.4" cy="158.7" r="2.6"/><circle cx="232.2" cy="277.2" r="2.6"/><circle cx="303.6" cy="253.1" r="2.6"/><circle cx="337.6" cy="208.6" r="2.6"/><circle cx="465.7" cy="183.8" r="2.6"/><circle cx="296.8" cy="245.7" r="2.6"/><circle cx="313.4" cy="209.2" r="2.6"/><circle cx="356.7" cy="234.3" r="2.6"/><circle cx="196.1" cy="250.6" r="2.6"/><circle cx="227.4" cy="236.0" r="2.6"/><circle cx="264.9" cy="255.9" r="2.6"/><circle cx="290.1" cy="227.4" r="2.6"/><circle cx="232.7" cy="271.6" r="2.6"/><circle cx="215.9" cy="290.0" r="2.6"/><circle cx="227.4" cy="257.0" r="2.6"/><circle cx="208.1" cy="234.3" r="2.6"/><circle cx="212.3" cy="252.7" r="2.6"/><circle cx="356.7" cy="200.0" r="2.6"/><circle cx="258.8" cy="260.4" r="2.6"/><circle cx="465.7" cy="155.8" r="2.6"/><circle cx="322.8" cy="239.4" r="2.6"/><circle cx="381.2" cy="172.5" r="2.6"/><circle cx="369.3" cy="202.1" r="2.6"/><circle cx="310.2" cy="241.1" r="2.6"/><circle cx="441.3" cy="181.8" r="2.6"/><circle cx="246.3" cy="226.7" r="2.6"/><circle cx="385.3" cy="181.4" r="2.6"/><circle cx="78.1" cy="327.8" r="2.6"/><circle cx="371.7" cy="213.3" r="2.6"/><circle cx="152.4" cy="281.8" r="2.6"/><circle cx="482.0" cy="139.5" r="2.6"/><circle cx="212.3" cy="273.0" r="2.6"/><circle cx="385.8" cy="225.2" r="2.6"/><circle cx="296.8" cy="234.3" r="2.6"/><circle cx="258.8" cy="209.8" r="2.6"/><circle cx="274.8" cy="202.1" r="2.6"/><circle cx="330.1" cy="211.1" r="2.6"/><circle cx="57.2" cy="307.6" r="2.6"/><circle cx="310.2" cy="242.9" r="2.6"/><circle cx="268.2" cy="244.8" r="2.6"/><circle cx="334.7" cy="200.0" r="2.6"/><circle cx="354.9" cy="254.4" r="2.6"/><circle cx="241.4" cy="251.7" r="2.6"/><circle cx="184.5" cy="242.9" r="2.6"/><circle cx="371.7" cy="187.9" r="2.6"/><circle cx="315.0" cy="223.8" r="2.6"/><circle cx="241.4" cy="265.2" r="2.6"/><circle cx="386.7" cy="154.2" r="2.6"/><circle cx="172.2" cy="281.8" r="2.6"/><circle cx="573.5" cy="162.4" r="2.6"/><circle cx="293.3" cy="236.0" r="2.6"/><circle cx="201.6" cy="277.2" r="2.6"/><circle cx="201.6" cy="261.5" r="2.6"/><circle cx="457.7" cy="132.4" r="2.6"/><circle cx="227.4" cy="248.6" r="2.6"/><circle cx="371.0" cy="188.4" r="2.6"/><circle cx="212.8" cy="264.4" r="2.6"/><circle cx="207.0" cy="280.2" r="2.6"/><circle cx="357.2" cy="191.4" r="2.6"/><circle cx="250.3" cy="219.7" r="2.6"/><circle cx="296.8" cy="207.5" r="2.6"/><circle cx="274.8" cy="238.5" r="2.6"/><circle cx="313.4" cy="213.3" r="2.6"/><circle cx="513.7" cy="129.2" r="2.6"/><circle cx="403.2" cy="204.2" r="2.6"/><circle cx="337.6" cy="222.4" r="2.6"/><circle cx="394.7" cy="223.8" r="2.6"/><circle cx="169.1" cy="293.5" r="2.6"/><circle cx="212.3" cy="273.0" r="2.6"/><circle cx="212.3" cy="251.7" r="2.6"/><circle cx="234.0" cy="269.0" r="2.6"/><circle cx="351.4" cy="209.8" r="2.6"/><circle cx="465.7" cy="192.3" r="2.6"/><circle cx="337.6" cy="197.1" r="2.6"/><circle cx="301.2" cy="250.6" r="2.6"/><circle cx="316.6" cy="242.9" r="2.6"/><circle cx="212.3" cy="260.8" r="2.6"/><circle cx="328.9" cy="207.6" r="2.6"/><circle cx="304.6" cy="218.4" r="2.6"/><circle cx="278.6" cy="227.4" r="2.6"/><circle cx="310.5" cy="228.1" r="2.6"/><circle cx="232.2" cy="252.7" r="2.6"/><circle cx="364.4" cy="187.1" r="2.6"/><circle cx="392.5" cy="187.9" r="2.6"/><circle cx="172.2" cy="291.7" r="2.6"/><circle cx="267.0" cy="228.9" r="2.6"/><circle cx="306.9" cy="252.7" r="2.6"/><circle cx="462.6" cy="194.2" r="2.6"/><circle cx="396.8" cy="219.7" r="2.6"/><circle cx="403.2" cy="193.3" r="2.6"/><circle cx="348.7" cy="204.2" r="2.6"/><circle cx="371.7" cy="202.1" r="2.6"/><circle cx="196.1" cy="288.3" r="2.6"/><circle cx="266.1" cy="253.7" r="2.6"/><circle cx="325.9" cy="197.1" r="2.6"/><circle cx="299.9" cy="172.5" r="2.6"/><circle cx="357.8" cy="147.0" r="2.6"/><circle cx="383.3" cy="203.3" r="2.6"/><circle cx="267.0" cy="293.5" r="2.6"/><circle cx="152.4" cy="293.5" r="2.6"/><circle cx="241.4" cy="274.7" r="2.6"/><circle cx="411.3" cy="219.7" r="2.6"/><circle cx="92.5" cy="284.9" r="2.6"/><circle cx="403.2" cy="177.0" r="2.6"/><circle cx="313.4" cy="226.7" r="2.6"/><circle cx="313.4" cy="219.7" r="2.6"/><circle cx="212.3" cy="259.2" r="2.6"/><circle cx="262.9" cy="269.0" r="2.6"/><circle cx="207.0" cy="259.2" r="2.6"/><circle cx="378.9" cy="229.8" r="2.6"/><circle cx="405.2" cy="188.4" r="2.6"/><circle cx="165.8" cy="277.2" r="2.6"/><circle cx="282.4" cy="217.7" r="2.6"/><circle cx="328.9" cy="228.1" r="2.6"/><circle cx="212.3" cy="275.8" r="2.6"/><circle cx="424.9" cy="146.2" r="2.6"/><circle cx="294.7" cy="257.0" r="2.6"/><circle cx="340.4" cy="196.1" r="2.6"/><circle cx="409.3" cy="212.1" r="2.6"/><circle cx="329.8" cy="196.1" r="2.6"/><circle cx="217.4" cy="242.9" r="2.6"/><circle cx="167.1" cy="269.0" r="2.6"/><circle cx="305.6" cy="244.8" r="2.6"/><circle cx="227.4" cy="277.2" r="2.6"/><circle cx="356.7" cy="207.5" r="2.6"/><circle cx="328.9" cy="240.3" r="2.6"/><circle cx="165.8" cy="263.9" r="2.6"/><circle cx="227.4" cy="280.2" r="2.6"/><circle cx="401.9" cy="141.8" r="2.6"/><circle cx="8.0" cy="330.2" r="2.6"/><circle cx="229.8" cy="259.2" r="2.6"/><circle cx="369.3" cy="215.8" r="2.6"/><circle cx="186.3" cy="259.2" r="2.6"/><circle cx="212.8" cy="261.5" r="2.6"/><circle cx="322.8" cy="239.4" r="2.6"/><circle cx="347.1" cy="227.5" r="2.6"/><circle cx="296.8" cy="248.6" r="2.6"/><circle cx="324.1" cy="229.6" r="2.6"/><circle cx="487.6" cy="151.5" r="2.6"/><circle cx="282.4" cy="217.1" r="2.6"/><circle cx="328.9" cy="182.9" r="2.6"/><circle cx="262.9" cy="248.6" r="2.6"/><circle cx="346.5" cy="213.3" r="2.6"/><circle cx="485.8" cy="169.3" r="2.6"/><circle cx="212.3" cy="245.7" r="2.6"/><circle cx="328.9" cy="228.1" r="2.6"/><circle cx="314.4" cy="241.1" r="2.6"/><circle cx="313.4" cy="234.3" r="2.6"/><circle cx="236.8" cy="263.9" r="2.6"/><circle cx="322.8" cy="252.7" r="2.6"/><circle cx="212.3" cy="293.5" r="2.6"/><circle cx="57.2" cy="320.6" r="2.6"/><circle cx="313.4" cy="217.1" r="2.6"/><circle cx="273.3" cy="277.2" r="2.6"/><circle cx="262.1" cy="271.6" r="2.6"/><circle cx="258.8" cy="261.5" r="2.6"/><circle cx="244.1" cy="263.9" r="2.6"/><circle cx="385.8" cy="189.7" r="2.6"/><circle cx="319.7" cy="242.9" r="2.6"/><circle cx="441.1" cy="183.8" r="2.6"/><circle cx="399.6" cy="172.5" r="2.6"/><circle cx="364.6" cy="232.7" r="2.6"/><circle cx="201.6" cy="237.1" r="2.6"/><circle cx="465.7" cy="183.8" r="2.6"/><circle cx="159.2" cy="274.4" r="2.6"/><circle cx="547.5" cy="127.3" r="2.6"/><circle cx="473.2" cy="197.1" r="2.6"/><circle cx="289.7" cy="246.7" r="2.6"/><circle cx="397.5" cy="177.7" r="2.6"/><circle cx="351.4" cy="158.6" r="2.6"/><circle cx="381.2" cy="228.1" r="2.6"/><circle cx="206.0" cy="252.7" r="2.6"/><circle cx="172.2" cy="259.2" r="2.6"/><circle cx="293.3" cy="219.7" r="2.6"/><circle cx="227.4" cy="263.9" r="2.6"/><circle cx="325.6" cy="254.8" r="2.6"/><circle cx="381.2" cy="154.2" r="2.6"/><circle cx="399.0" cy="219.7" r="2.6"/><circle cx="447.1" cy="165.9" r="2.6"/><circle cx="240.1" cy="254.8" r="2.6"/><circle cx="330.6" cy="169.1" r="2.6"/><circle cx="423.0" cy="162.8" r="2.6"/><circle cx="236.8" cy="233.5" r="2.6"/><circle cx="421.1" cy="202.6" r="2.6"/><circle cx="552.7" cy="147.0" r="2.6"/><circle cx="363.6" cy="193.3" r="2.6"/><circle cx="258.8" cy="257.0" r="2.6"/><circle cx="346.0" cy="245.7" r="2.6"/><circle cx="351.4" cy="226.7" r="2.6"/><circle cx="186.3" cy="283.3" r="2.6"/><circle cx="296.8" cy="197.1" r="2.6"/><circle cx="313.4" cy="205.3" r="2.6"/><circle cx="234.5" cy="269.0" r="2.6"/><circle cx="245.9" cy="242.0" r="2.6"/><circle cx="278.6" cy="201.1" r="2.6"/><circle cx="388.0" cy="187.9" r="2.6"/><circle cx="385.8" cy="189.7" r="2.6"/><circle cx="364.4" cy="234.3" r="2.6"/><circle cx="376.5" cy="197.1" r="2.6"/><circle cx="198.9" cy="234.3" r="2.6"/><circle cx="403.2" cy="218.4" r="2.6"/><circle cx="278.6" cy="186.2" r="2.6"/><circle cx="236.8" cy="263.9" r="2.6"/><circle cx="267.0" cy="239.4" r="2.6"/><circle cx="277.1" cy="252.7" r="2.6"/><circle cx="310.2" cy="229.6" r="2.6"/><circle cx="340.4" cy="197.1" r="2.6"/><circle cx="364.4" cy="187.9" r="2.6"/><circle cx="159.2" cy="266.4" r="2.6"/><circle cx="152.4" cy="312.1" r="2.6"/><circle cx="396.8" cy="209.8" r="2.6"/><circle cx="382.6" cy="187.9" r="2.6"/><circle cx="289.7" cy="202.1" r="2.6"/><circle cx="296.8" cy="249.6" r="2.6"/><circle cx="159.2" cy="261.5" r="2.6"/><circle cx="308.2" cy="209.8" r="2.6"/><circle cx="268.5" cy="225.2" r="2.6"/><circle cx="328.9" cy="207.5" r="2.6"/><circle cx="321.0" cy="242.9" r="2.6"/><circle cx="290.4" cy="252.7" r="2.6"/><circle cx="290.1" cy="234.3" r="2.6"/><circle cx="411.3" cy="165.9" r="2.6"/><circle cx="322.8" cy="246.7" r="2.6"/><circle cx="371.7" cy="192.3" r="2.6"/><circle cx="250.3" cy="275.8" r="2.6"/><circle cx="468.7" cy="182.1" r="2.6"/><circle cx="366.8" cy="188.3" r="2.6"/><circle cx="428.6" cy="192.3" r="2.6"/><circle cx="464.4" cy="176.8" r="2.6"/><circle cx="346.3" cy="194.2" r="2.6"/><circle cx="138.0" cy="299.2" r="2.6"/><circle cx="236.8" cy="252.7" r="2.6"/><circle cx="423.0" cy="162.8" r="2.6"/><circle cx="236.8" cy="242.9" r="2.6"/><circle cx="222.5" cy="237.7" r="2.6"/><circle cx="374.2" cy="219.7" r="2.6"/><circle cx="392.5" cy="183.7" r="2.6"/><circle cx="343.2" cy="202.3" r="2.6"/><circle cx="21.4" cy="333.9" r="2.6"/><circle cx="222.5" cy="244.8" r="2.6"/><circle cx="419.2" cy="242.9" r="2.6"/><circle cx="411.3" cy="154.2" r="2.6"/><circle cx="236.8" cy="266.4" r="2.6"/><circle cx="262.9" cy="252.7" r="2.6"/><circle cx="563.9" cy="151.2" r="2.6"/><circle cx="385.8" cy="223.8" r="2.6"/><circle cx="328.9" cy="214.6" r="2.6"/><circle cx="361.8" cy="212.7" r="2.6"/><circle cx="340.4" cy="236.8" r="2.6"/><circle cx="417.3" cy="186.2" r="2.6"/><circle cx="328.9" cy="242.9" r="2.6"/><circle cx="423.0" cy="162.1" r="2.6"/><circle cx="295.4" cy="242.9" r="2.6"/><circle cx="274.8" cy="279.0" r="2.6"/><circle cx="330.9" cy="223.8" r="2.6"/><circle cx="318.5" cy="251.7" r="2.6"/><circle cx="97.0" cy="322.2" r="2.6"/><circle cx="57.2" cy="363.2" r="2.6"/><circle cx="122.6" cy="294.6" r="2.6"/><circle cx="217.4" cy="263.9" r="2.6"/><circle cx="340.4" cy="212.1" r="2.6"/><circle cx="325.9" cy="229.6" r="2.6"/><circle cx="376.5" cy="229.6" r="2.6"/><circle cx="437.6" cy="177.5" r="2.6"/><circle cx="316.6" cy="228.1" r="2.6"/><circle cx="236.8" cy="245.7" r="2.6"/><circle cx="298.5" cy="219.7" r="2.6"/><circle cx="227.4" cy="242.9" r="2.6"/><circle cx="212.3" cy="283.3" r="2.6"/><circle cx="222.5" cy="283.3" r="2.6"/><circle cx="547.5" cy="138.6" r="2.6"/><circle cx="212.3" cy="278.7" r="2.6"/><circle cx="278.6" cy="239.4" r="2.6"/><circle cx="399.4" cy="176.4" r="2.6"/><circle cx="304.9" cy="242.0" r="2.6"/><circle cx="356.7" cy="183.8" r="2.6"/><circle cx="212.3" cy="270.3" r="2.6"/><circle cx="313.4" cy="205.3" r="2.6"/><circle cx="381.2" cy="179.8" r="2.6"/><circle cx="265.7" cy="237.7" r="2.6"/><circle cx="230.3" cy="261.5" r="2.6"/><circle cx="338.5" cy="223.8" r="2.6"/><circle cx="238.2" cy="219.7" r="2.6"/><circle cx="328.9" cy="225.9" r="2.6"/><circle cx="258.8" cy="202.1" r="2.6"/><circle cx="21.4" cy="313.6" r="2.6"/><circle cx="245.4" cy="267.7" r="2.6"/><circle cx="344.6" cy="221.2" r="2.6"/><circle cx="114.4" cy="319.6" r="2.6"/><circle cx="227.4" cy="242.9" r="2.6"/><circle cx="322.8" cy="223.1" r="2.6"/><circle cx="196.1" cy="274.4" r="2.6"/><circle cx="152.4" cy="266.4" r="2.6"/><circle cx="461.0" cy="139.5" r="2.6"/><circle cx="67.9" cy="327.8" r="2.6"/><circle cx="212.3" cy="265.2" r="2.6"/><circle cx="258.8" cy="266.4" r="2.6"/><circle cx="443.7" cy="113.7" r="2.6"/><circle cx="319.7" cy="236.0" r="2.6"/><circle cx="46.0" cy="310.3" r="2.6"/><circle cx="392.5" cy="209.8" r="2.6"/><circle cx="413.3" cy="179.0" r="2.6"/><circle cx="306.9" cy="242.9" r="2.6"/><circle cx="201.6" cy="280.2" r="2.6"/><circle cx="283.9" cy="247.7" r="2.6"/><circle cx="258.8" cy="293.5" r="2.6"/><circle cx="274.8" cy="273.5" r="2.6"/><circle cx="334.7" cy="202.1" r="2.6"/><circle cx="236.8" cy="248.6" r="2.6"/><circle cx="282.4" cy="252.7" r="2.6"/><circle cx="78.1" cy="305.8" r="2.6"/><circle cx="394.7" cy="206.4" r="2.6"/><circle cx="306.9" cy="232.7" r="2.6"/><circle cx="328.9" cy="208.1" r="2.6"/><circle cx="334.7" cy="228.1" r="2.6"/><circle cx="282.4" cy="239.4" r="2.6"/><circle cx="232.2" cy="251.7" r="2.6"/><circle cx="286.1" cy="252.7" r="2.6"/><circle cx="358.2" cy="217.7" r="2.6"/><circle cx="328.9" cy="196.1" r="2.6"/><circle cx="385.8" cy="176.8" r="2.6"/><circle cx="201.6" cy="269.0" r="2.6"/><circle cx="237.3" cy="274.4" r="2.6"/><circle cx="212.3" cy="261.5" r="2.6"/><circle cx="331.8" cy="226.7" r="2.6"/><circle cx="289.7" cy="255.0" r="2.6"/><circle cx="57.2" cy="305.4" r="2.6"/><circle cx="313.4" cy="242.0" r="2.6"/><circle cx="443.9" cy="169.1" r="2.6"/><circle cx="178.5" cy="271.7" r="2.6"/><circle cx="341.8" cy="231.2" r="2.6"/><circle cx="249.0" cy="271.6" r="2.6"/><circle cx="293.3" cy="242.0" r="2.6"/><circle cx="236.8" cy="267.7" r="2.6"/><circle cx="165.8" cy="280.2" r="2.6"/><circle cx="227.4" cy="242.9" r="2.6"/><circle cx="387.4" cy="200.0" r="2.6"/><circle cx="457.8" cy="171.1" r="2.6"/><circle cx="312.8" cy="232.0" r="2.6"/><circle cx="403.2" cy="186.2" r="2.6"/><circle cx="122.6" cy="271.6" r="2.6"/><circle cx="343.2" cy="171.1" r="2.6"/><circle cx="278.6" cy="252.7" r="2.6"/><circle cx="278.6" cy="231.2" r="2.6"/><circle cx="325.9" cy="224.1" r="2.6"/><circle cx="467.2" cy="239.4" r="2.6"/><circle cx="328.9" cy="243.9" r="2.6"/><circle cx="535.4" cy="178.1" r="2.6"/><circle cx="221.0" cy="271.6" r="2.6"/><circle cx="343.2" cy="194.2" r="2.6"/><circle cx="239.6" cy="261.5" r="2.6"/><circle cx="172.9" cy="275.8" r="2.6"/><circle cx="322.8" cy="246.7" r="2.6"/><circle cx="293.3" cy="252.7" r="2.6"/><circle cx="274.8" cy="242.9" r="2.6"/><circle cx="227.4" cy="255.9" r="2.6"/><circle cx="224.4" cy="257.0" r="2.6"/><circle cx="343.2" cy="236.8" r="2.6"/><circle cx="340.4" cy="252.7" r="2.6"/><circle cx="296.8" cy="231.2" r="2.6"/><circle cx="470.3" cy="152.6" r="2.6"/><circle cx="325.9" cy="225.2" r="2.6"/><circle cx="316.6" cy="257.0" r="2.6"/><circle cx="46.0" cy="309.8" r="2.6"/><circle cx="341.3" cy="234.3" r="2.6"/><circle cx="262.9" cy="213.3" r="2.6"/><circle cx="375.8" cy="238.5" r="2.6"/><circle cx="227.4" cy="274.4" r="2.6"/><circle cx="78.1" cy="314.5" r="2.6"/><circle cx="291.5" cy="246.7" r="2.6"/><circle cx="201.6" cy="249.4" r="2.6"/><circle cx="394.7" cy="212.7" r="2.6"/><circle cx="306.9" cy="262.7" r="2.6"/><circle cx="328.9" cy="241.1" r="2.6"/><circle cx="487.6" cy="187.9" r="2.6"/><circle cx="334.7" cy="248.6" r="2.6"/><circle cx="497.1" cy="156.9" r="2.6"/><circle cx="377.0" cy="215.8" r="2.6"/><circle cx="252.9" cy="265.2" r="2.6"/><circle cx="468.7" cy="146.5" r="2.6"/><circle cx="351.4" cy="226.7" r="2.6"/><circle cx="236.8" cy="280.2" r="2.6"/><circle cx="267.0" cy="295.4" r="2.6"/><circle cx="573.9" cy="84.9" r="2.6"/><circle cx="258.8" cy="239.4" r="2.6"/><circle cx="267.0" cy="242.0" r="2.6"/><circle cx="614.2" cy="145.1" r="2.6"/><circle cx="313.4" cy="187.9" r="2.6"/><circle cx="289.7" cy="225.2" r="2.6"/><circle cx="267.0" cy="238.5" r="2.6"/><circle cx="270.5" cy="286.6" r="2.6"/><circle cx="356.7" cy="229.6" r="2.6"/><circle cx="356.7" cy="195.1" r="2.6"/><circle cx="423.0" cy="194.2" r="2.6"/><circle cx="543.4" cy="143.6" r="2.6"/><circle cx="212.3" cy="271.6" r="2.6"/><circle cx="343.2" cy="234.3" r="2.6"/><circle cx="359.3" cy="226.9" r="2.6"/><circle cx="216.9" cy="274.4" r="2.6"/><circle cx="293.6" cy="248.6" r="2.6"/><circle cx="190.4" cy="280.2" r="2.6"/><circle cx="303.6" cy="217.1" r="2.6"/><circle cx="432.3" cy="187.1" r="2.6"/><circle cx="163.2" cy="263.9" r="2.6"/><circle cx="241.4" cy="234.3" r="2.6"/><circle cx="364.4" cy="189.7" r="2.6"/><circle cx="322.8" cy="236.8" r="2.6"/><circle cx="501.1" cy="202.1" r="2.6"/><circle cx="67.9" cy="308.0" r="2.6"/><circle cx="303.6" cy="246.7" r="2.6"/><circle cx="282.4" cy="214.6" r="2.6"/><circle cx="274.8" cy="250.6" r="2.6"/><circle cx="371.7" cy="194.7" r="2.6"/><circle cx="232.2" cy="242.9" r="2.6"/><circle cx="319.7" cy="219.7" r="2.6"/><circle cx="236.8" cy="254.8" r="2.6"/><circle cx="267.0" cy="236.0" r="2.6"/><circle cx="250.3" cy="269.0" r="2.6"/><circle cx="403.2" cy="139.5" r="2.6"/><circle cx="282.4" cy="226.7" r="2.6"/><circle cx="258.8" cy="251.7" r="2.6"/><circle cx="227.4" cy="283.3" r="2.6"/><circle cx="294.3" cy="254.8" r="2.6"/><circle cx="159.2" cy="261.5" r="2.6"/><circle cx="212.3" cy="259.2" r="2.6"/><circle cx="217.4" cy="252.7" r="2.6"/><circle cx="364.4" cy="226.7" r="2.6"/><circle cx="328.9" cy="207.5" r="2.6"/><circle cx="313.4" cy="227.4" r="2.6"/><circle cx="379.8" cy="206.4" r="2.6"/><circle cx="422.1" cy="179.0" r="2.6"/><circle cx="370.5" cy="205.3" r="2.6"/><circle cx="289.7" cy="234.3" r="2.6"/><circle cx="371.7" cy="192.3" r="2.6"/><circle cx="274.8" cy="252.7" r="2.6"/><circle cx="65.8" cy="314.5" r="2.6"/><circle cx="230.3" cy="266.4" r="2.6"/><circle cx="328.9" cy="219.7" r="2.6"/><circle cx="78.1" cy="293.5" r="2.6"/><circle cx="190.4" cy="283.3" r="2.6"/><circle cx="508.7" cy="156.9" r="2.6"/><circle cx="256.3" cy="241.1" r="2.6"/><circle cx="289.7" cy="259.2" r="2.6"/><circle cx="390.3" cy="207.5" r="2.6"/><circle cx="264.9" cy="275.8" r="2.6"/><circle cx="395.1" cy="199.7" r="2.6"/><circle cx="351.4" cy="239.4" r="2.6"/><circle cx="457.8" cy="139.5" r="2.6"/><circle cx="356.4" cy="229.6" r="2.6"/><circle cx="152.4" cy="314.5" r="2.6"/><circle cx="138.0" cy="267.7" r="2.6"/><circle cx="316.6" cy="242.9" r="2.6"/><circle cx="343.2" cy="206.4" r="2.6"/><circle cx="343.2" cy="222.4" r="2.6"/><circle cx="293.3" cy="239.4" r="2.6"/><circle cx="282.4" cy="219.7" r="2.6"/><circle cx="293.3" cy="225.2" r="2.6"/><circle cx="270.9" cy="241.1" r="2.6"/><circle cx="328.9" cy="223.8" r="2.6"/><circle cx="334.7" cy="230.1" r="2.6"/><circle cx="286.1" cy="260.4" r="2.6"/><circle cx="313.4" cy="248.6" r="2.6"/><circle cx="296.8" cy="261.5" r="2.6"/><circle cx="46.0" cy="305.4" r="2.6"/><circle cx="325.9" cy="233.5" r="2.6"/><circle cx="396.8" cy="226.7" r="2.6"/><circle cx="236.8" cy="275.8" r="2.6"/><circle cx="334.7" cy="222.4" r="2.6"/><circle cx="376.3" cy="234.3" r="2.6"/><circle cx="301.2" cy="273.0" r="2.6"/><circle cx="351.7" cy="234.3" r="2.6"/><circle cx="217.4" cy="236.0" r="2.6"/><circle cx="67.9" cy="313.6" r="2.6"/><circle cx="302.6" cy="266.4" r="2.6"/><circle cx="282.4" cy="253.1" r="2.6"/><circle cx="296.8" cy="226.7" r="2.6"/><circle cx="222.5" cy="242.9" r="2.6"/><circle cx="409.3" cy="141.8" r="2.6"/><circle cx="282.4" cy="263.9" r="2.6"/><circle cx="289.7" cy="257.0" r="2.6"/><circle cx="296.8" cy="226.7" r="2.6"/><circle cx="286.1" cy="225.2" r="2.6"/><circle cx="274.8" cy="250.6" r="2.6"/><circle cx="334.7" cy="213.3" r="2.6"/><circle cx="328.9" cy="246.7" r="2.6"/><circle cx="361.8" cy="184.2" r="2.6"/><circle cx="322.8" cy="236.8" r="2.6"/><circle cx="287.2" cy="231.2" r="2.6"/><circle cx="591.5" cy="84.6" r="2.6"/><circle cx="313.4" cy="230.4" r="2.6"/><circle cx="464.1" cy="151.5" r="2.6"/><circle cx="36.5" cy="314.5" r="2.6"/><circle cx="351.4" cy="238.5" r="2.6"/><circle cx="278.6" cy="205.3" r="2.6"/><circle cx="254.6" cy="243.9" r="2.6"/><circle cx="323.4" cy="219.7" r="2.6"/><circle cx="212.3" cy="277.2" r="2.6"/><circle cx="296.8" cy="213.3" r="2.6"/><circle cx="322.8" cy="197.1" r="2.6"/><circle cx="335.3" cy="229.6" r="2.6"/><circle cx="313.4" cy="226.7" r="2.6"/><circle cx="237.3" cy="265.2" r="2.6"/><circle cx="245.9" cy="244.8" r="2.6"/><circle cx="46.0" cy="317.0" r="2.6"/><circle cx="237.3" cy="266.4" r="2.6"/><circle cx="297.8" cy="216.7" r="2.6"/><circle cx="46.0" cy="333.9" r="2.6"/><circle cx="260.9" cy="288.3" r="2.6"/><circle cx="222.5" cy="272.3" r="2.6"/><circle cx="309.2" cy="174.9" r="2.6"/><circle cx="454.6" cy="186.2" r="2.6"/><circle cx="85.9" cy="330.8" r="2.6"/><circle cx="296.8" cy="248.6" r="2.6"/><circle cx="328.9" cy="212.1" r="2.6"/><circle cx="310.2" cy="219.7" r="2.6"/><circle cx="356.2" cy="200.2" r="2.6"/><circle cx="351.4" cy="211.0" r="2.6"/><circle cx="461.0" cy="176.8" r="2.6"/><circle cx="250.3" cy="233.2" r="2.6"/><circle cx="184.5" cy="280.2" r="2.6"/><circle cx="291.1" cy="242.9" r="2.6"/><circle cx="376.5" cy="252.7" r="2.6"/><circle cx="296.8" cy="246.7" r="2.6"/><circle cx="316.0" cy="226.7" r="2.6"/><circle cx="417.3" cy="192.3" r="2.6"/><circle cx="501.1" cy="171.1" r="2.6"/><circle cx="313.4" cy="234.3" r="2.6"/><circle cx="221.5" cy="286.6" r="2.6"/><circle cx="222.5" cy="301.2" r="2.6"/><circle cx="343.2" cy="176.1" r="2.6"/><circle cx="303.6" cy="246.7" r="2.6"/><circle cx="315.7" cy="275.8" r="2.6"/><circle cx="374.2" cy="167.1" r="2.6"/><circle cx="222.5" cy="257.0" r="2.6"/><circle cx="130.4" cy="277.2" r="2.6"/><circle cx="301.9" cy="234.3" r="2.6"/><circle cx="212.3" cy="271.6" r="2.6"/><circle cx="313.8" cy="219.7" r="2.6"/><circle cx="288.3" cy="250.6" r="2.6"/><circle cx="328.9" cy="200.0" r="2.6"/><circle cx="419.2" cy="231.2" r="2.6"/><circle cx="206.0" cy="288.3" r="2.6"/><circle cx="252.9" cy="251.7" r="2.6"/><circle cx="163.1" cy="283.3" r="2.6"/><circle cx="417.3" cy="242.9" r="2.6"/><circle cx="267.0" cy="246.7" r="2.6"/><circle cx="250.3" cy="256.8" r="2.6"/><circle cx="403.2" cy="188.1" r="2.6"/><circle cx="269.7" cy="222.4" r="2.6"/><circle cx="232.2" cy="252.7" r="2.6"/><circle cx="214.4" cy="239.4" r="2.6"/><circle cx="487.6" cy="123.7" r="2.6"/><circle cx="333.9" cy="218.4" r="2.6"/><circle cx="417.1" cy="232.7" r="2.6"/><circle cx="201.6" cy="219.7" r="2.6"/><circle cx="212.3" cy="263.9" r="2.6"/><circle cx="152.4" cy="283.3" r="2.6"/><circle cx="138.0" cy="291.7" r="2.6"/><circle cx="67.9" cy="330.8" r="2.6"/><circle cx="274.8" cy="247.8" r="2.6"/><circle cx="386.7" cy="178.3" r="2.6"/><circle cx="159.2" cy="277.2" r="2.6"/><circle cx="223.0" cy="262.3" r="2.6"/><circle cx="328.9" cy="229.6" r="2.6"/><circle cx="344.9" cy="213.3" r="2.6"/><circle cx="404.6" cy="185.4" r="2.6"/><circle cx="381.2" cy="233.5" r="2.6"/><circle cx="306.3" cy="187.9" r="2.6"/><circle cx="207.0" cy="270.3" r="2.6"/><circle cx="403.2" cy="183.8" r="2.6"/><circle cx="227.9" cy="258.1" r="2.6"/><circle cx="194.4" cy="271.6" r="2.6"/><circle cx="313.4" cy="203.1" r="2.6"/><circle cx="501.1" cy="156.9" r="2.6"/><circle cx="403.2" cy="197.1" r="2.6"/><circle cx="190.4" cy="283.3" r="2.6"/><circle cx="346.0" cy="225.2" r="2.6"/><circle cx="232.2" cy="222.4" r="2.6"/><circle cx="152.4" cy="283.3" r="2.6"/><circle cx="222.5" cy="257.0" r="2.6"/><circle cx="236.8" cy="274.4" r="2.6"/><circle cx="278.6" cy="238.5" r="2.6"/><circle cx="201.6" cy="241.1" r="2.6"/><circle cx="235.0" cy="274.4" r="2.6"/><circle cx="305.7" cy="261.5" r="2.6"/></svg>
-      <figcaption>Each dot is an Almaty apartment from data I scraped from Krisha.kz: floor area (across) against price (up), both on a log scale.</figcaption>
-    </figure>
+    <p class="hint">Every chart below is drawn from one of my projects. Click a chart or a row of the table to open the project.</p>
   </div>
 
-  <section id="projects">
-    <h2>Projects</h2>
-    <p class="section-intro">Each project starts with a question and ends with a result I can explain. Code, data and full write-ups are on GitHub.</p>
+  <div class="stage" id="projects">
+    <svg id="links" aria-hidden="true"></svg>
+    <div class="db" id="db">
+      <table>
+        <caption>Projects table, <code>SELECT * FROM projects;</code></caption>
+        <thead><tr><th>Project</th><th>Data</th><th>Main result</th></tr></thead>
+        <tbody id="table-rows"></tbody>
+      </table>
+    </div>
+  </div>
 
-    <article class="project">
+  <section class="block" id="about">
+    <h2>About me</h2>
+    <div class="about">
       <div>
-        <h3>Predicting student dropout</h3>
-        <p class="tools">Python, scikit-learn, logistic regression</p>
-        <p class="result">Finds 81% of students who later drop out, with 89.1% accuracy on unseen students.</p>
-        <dl>
-          <dt>Question</dt>
-          <dd>Can a university spot students at risk of dropping out after the first semester, early enough to help?</dd>
-          <dt>Data</dt>
-          <dd>3,630 students of a Portuguese university (UCI Machine Learning Repository); one row is one student, 14 characteristics.</dd>
-          <dt>Method</dt>
-          <dd>Logistic regression with a stratified train/test split. I chose recall as the main metric, because missing a student who needs help costs more than a false alarm.</dd>
-          <dt>Finding</dt>
-          <dd>First-semester results and paying tuition on time are the strongest signs that a student will stay.</dd>
-        </dl>
-        <a href="https://github.com/danabelgibek/student-dropout-prediction">Notebook, data and write-up on GitHub</a>
+        <p>I am a third-year Data Science student at SDU University in Almaty, Kazakhstan. I like projects where I collect the data myself: so far I have gathered more than 27,000 records through the Last.fm API and by scraping Krisha.kz and a cruise booking website.</p>
+        <p>For me, a result is only useful if it is honest. I pay attention to how models are tested, I write down the limitations of my work, and I explain findings in plain language.</p>
+        <p>I am looking for a data science or data analytics internship.</p>
       </div>
-      <figure>
-        <img src="img/dropout_odds_ratios.png" alt="Odds ratio chart: first-semester grades and passed units, tuition up to date and scholarship lower dropout risk; age, debt, male gender and the Basic Education course raise it." loading="lazy">
-        <figcaption>Factors linked to dropout. Left of 1 lowers the risk, right of 1 raises it.</figcaption>
-      </figure>
-    </article>
-
-    <article class="project">
-      <div>
-        <h3>What makes a music track popular?</h3>
-        <p class="tools">Python, Last.fm API, statsmodels, scikit-learn</p>
-        <p class="result">Explains 71% of the variation in popularity for artists the model has never seen.</p>
-        <dl>
-          <dt>Question</dt>
-          <dd>Which characteristics of a song and its artist predict how many listeners a track gets?</dd>
-          <dt>Data</dt>
-          <dd>12,035 tracks I collected through the Last.fm API with my own rate-limited scraper.</dd>
-          <dt>Method</dt>
-          <dd>Linear regression on log listeners. I split the data by artist, not at random, after noticing that a random split let the model recognise artists and inflated the score (0.75 instead of 0.71).</dd>
-          <dt>Finding</dt>
-          <dd>An artist's existing audience and whether the track is on an album matter far more than the song title or its length.</dd>
-        </dl>
-        <a href="https://github.com/danabelgibek/lastfm-track-popularity">Notebook, data and write-up on GitHub</a>
-      </div>
-      <figure>
-        <img src="img/lastfm_coefficients.png" alt="Coefficient chart of the final regression model: artist audience, album presence and user tags have the largest positive effects." loading="lazy">
-        <figcaption>Effects in the final model. Bars further from zero matter more.</figcaption>
-      </figure>
-    </article>
-
-    <article class="project">
-      <div>
-        <h3>Almaty apartment prices</h3>
-        <p class="tools">Python, BeautifulSoup, pandas, seaborn, scikit-learn</p>
-        <p class="result">A square metre in Medeu and Bostandyk costs about 1.5 times more than in Turksib or Alatau.</p>
-        <dl>
-          <dt>Question</dt>
-          <dd>How much do apartments cost in Almaty, and what drives the price?</dd>
-          <dt>Data</dt>
-          <dd>10,000 listings I scraped from Krisha.kz; 9,129 remain after removing duplicates and impossible values.</dd>
-          <dt>Method</dt>
-          <dd>Comparison of districts by price per m², then linear regression and a random forest to predict price.</dd>
-          <dt>Finding</dt>
-          <dd>Floor area is the strongest driver (correlation 0.81). The random forest predicts price with R² = 0.88 and a typical error of 13%.</dd>
-        </dl>
-        <a href="https://github.com/danabelgibek/krishakz">Notebook, data and write-up on GitHub</a>
-      </div>
-      <figure>
-        <img src="img/krisha_price_per_m2.png" alt="Bar chart of median price per square metre by Almaty district, from about 938 thousand tenge in Medeu to about 600 thousand in Turksib." loading="lazy">
-        <figcaption>Median price per m² by district, thousand tenge.</figcaption>
-      </figure>
-    </article>
-
-    <article class="project erd">
-      <div>
-        <h3>Volleyball competition database</h3>
-        <p class="tools">PostgreSQL, SQL, database design</p>
-        <p class="result">A 12-table relational database in third normal form, with 30 analytical queries.</p>
-        <dl>
-          <dt>Question</dt>
-          <dd>How should data about tournaments, teams, players, matches and sponsors be stored so that it stays consistent and is easy to query?</dd>
-          <dt>Method</dt>
-          <dd>ER diagram, normalisation to 3NF, primary and foreign keys, constraints, and queries with joins, aggregation and subqueries.</dd>
-        </dl>
-        <a href="https://github.com/danabelgibek/volleyball-database">SQL scripts and documentation on GitHub</a>
-      </div>
-      <figure>
-        <img src="img/volleyball_erd.png" alt="Entity-relationship diagram of the volleyball database with 12 tables." loading="lazy">
-        <figcaption>Entity-relationship diagram.</figcaption>
-      </figure>
-    </article>
-  </section>
-
-  <section id="hackathon">
-    <h2>Hackathon products</h2>
-    <p class="section-intro">Working products I built in a short time at hackathons in Almaty.</p>
-    <div class="two">
-      <div class="card">
-        <h3>Mama Care</h3>
-        <p class="muted">Women Who AI x Lovable Buildathon, Almaty, November 2026</p>
-        <p>A digital companion for mothers that brings health tracking, self-care and personal support into one place, including Jaqynym, a companion that gives tailored recommendations. Built with Lovable and AI-assisted development.</p>
-        <p><a href="https://mama-care-app.lovable.app">Open the live app</a><br><a href="https://github.com/danabelgibek/mama">Project on GitHub</a></p>
-      </div>
-      <div class="card">
-        <h3>Pathora</h3>
-        <p class="muted">LOCUS Startup Hackathon 2026</p>
-        <p>An admission route for studying abroad: a readiness index, programme matching and a dated plan. I was the team's CTO and lead developer (React, TypeScript).</p>
-        <a href="https://github.com/danabelgibek/PathoraAI">Code on GitHub</a>
+      <div class="panel">
+        <h3>Education</h3>
+        <p>SDU University, BSc in Data Science, third year (2024–2028)</p>
+        <p class="muted">Modern Regression Analysis, Probability and Statistics, Linear Algebra, Database Systems, Algorithms and Data Structures</p>
+        <h3>Interests</h3>
+        <p>Data analytics, machine learning, statistical analysis, data visualization, business intelligence</p>
+        <h3>Currently learning</h3>
+        <p>Gradient boosting, cross-validation, Power BI</p>
+        <h3>Experience</h3>
+        <ul>
+          <li>Women Who AI x Lovable Buildathon, Almaty, 2026: built Mama Care</li>
+          <li>LOCUS Startup Hackathon 2026: CTO and lead developer of <a href="https://github.com/danabelgibek/PathoraAI">Pathora</a>, team of five</li>
+          <li>Mathematics tutor, 2025</li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <section id="skills">
+  <section class="block" id="skills">
     <h2>Skills</h2>
     <div class="skills">
-      <div><h3>Programming</h3><p>Python, SQL (PostgreSQL), JavaScript and TypeScript</p></div>
-      <div><h3>Data analysis</h3><p>pandas, NumPy, SciPy, hypothesis testing, exploratory analysis</p></div>
-      <div><h3>Machine learning</h3><p>scikit-learn, statsmodels: linear and logistic regression, regularisation, random forest, model evaluation</p></div>
-      <div><h3>Visualisation</h3><p>Matplotlib, seaborn, Plotly, Tableau</p></div>
-      <div><h3>Data collection</h3><p>REST APIs, requests, BeautifulSoup, web scraping</p></div>
-      <div><h3>Tools</h3><p>Git and GitHub, Jupyter, Google Colab</p></div>
+      <div class="skill-group" style="--c:var(--blue)"><h3>Programming</h3><div class="tags"><span>Python</span><span>SQL</span><span>PostgreSQL</span><span>JavaScript</span></div></div>
+      <div class="skill-group" style="--c:var(--violet)"><h3>Data analysis</h3><div class="tags"><span>pandas</span><span>NumPy</span><span>SciPy</span><span>Data cleaning</span><span>EDA</span></div></div>
+      <div class="skill-group" style="--c:var(--teal)"><h3>Visualization</h3><div class="tags"><span>Matplotlib</span><span>Seaborn</span><span>Plotly</span><span>Tableau</span></div></div>
+      <div class="skill-group" style="--c:var(--coral)"><h3>Machine learning</h3><div class="tags"><span>scikit-learn</span><span>statsmodels</span><span>Regression</span><span>Classification</span><span>Random forest</span><span>Model evaluation</span></div></div>
+      <div class="skill-group" style="--c:var(--yellow)"><h3>Statistics</h3><div class="tags"><span>Hypothesis testing</span><span>Regression analysis</span><span>Odds ratios</span></div></div>
+      <div class="skill-group" style="--c:var(--green)"><h3>Data collection</h3><div class="tags"><span>REST APIs</span><span>Web scraping</span><span>BeautifulSoup</span><span>Git</span></div></div>
     </div>
   </section>
 
-  <section id="experience">
-    <h2>Experience and education</h2>
-    <div class="two">
-      <div>
-        <h3 class="card-h">Experience and achievements</h3>
-        <ul class="plain">
-          <li><strong>Women Who AI x Lovable Buildathon, November 2026.</strong> Built Mama Care, a digital companion app for mothers.</li>
-          <li><strong>LOCUS Startup Hackathon 2026.</strong> CTO and lead developer of Pathora in a team of five.</li>
-          <li><strong>Mathematics tutor, 2025.</strong> Taught one-to-one online lessons and prepared problem sets for each student's level.</li>
-        </ul>
-        <h3 class="card-h">Certifications</h3>
-        <p class="muted">Coming soon.</p>
-      </div>
-      <div>
-        <h3 class="card-h">Education</h3>
-        <p><strong>SDU University</strong>, Almaty<br>BSc in Data Science, third year (2024 – 2028)</p>
-        <p class="muted">Courses include Modern Regression Analysis, Probability and Statistics, Linear Algebra, Database Systems, Algorithms and Data Structures.</p>
-        <h3 class="card-h">Languages</h3>
-        <p>Kazakh and Russian (native), English (intermediate, B1–B2), Turkish (elementary)</p>
-      </div>
+  <section class="block contact" id="contact">
+    <h2>Let's connect and talk about data.</h2>
+    <p>The quickest way to reach me is by email.</p>
+    <div class="btns">
+      <a class="btn primary" data-contact="email"></a>
+      <a class="btn" data-contact="linkedin">LinkedIn</a>
+      <a class="btn" data-contact="github">GitHub</a>
     </div>
   </section>
 </main>
 
-<footer id="contact">
-  <div class="wrap">
-    <h2>Contact</h2>
-    <p>I am looking for a data science or data analytics internship. The quickest way to reach me is by email.</p>
-    <div class="links">
-      <a class="btn primary" href="mailto:belgibekdana@gmail.com">belgibekdana@gmail.com</a>
-      <a class="btn" href="https://www.linkedin.com/in/dana-belgibek-6292aa1a6/">LinkedIn</a>
-      <a class="btn" href="https://github.com/danabelgibek">GitHub</a>
-    </div>
-  </div>
-</footer>
+<footer><div class="wrap">© 2026 Dana Belgibek</div></footer>
 
+<div class="project" id="project" role="dialog" aria-modal="true" aria-labelledby="project-title" hidden>
+  <div class="project-bar"><div class="wrap"><button id="back" type="button">Back to portfolio</button></div></div>
+  <div class="wrap" id="project-body"></div>
+</div>
+
+<script src="projects.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
