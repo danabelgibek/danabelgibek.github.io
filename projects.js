@@ -18,7 +18,8 @@ const PROJECTS = [
     id: "krishakz",
     color: "#4c6fbf",
     title: "Almaty Apartment Prices",
-    short: "10,000 Krisha.kz listings I scraped. Bars: median price per m² by district.",
+    team: "Team project. My role: data cleaning and preprocessing.",
+    short: "Team project: 10,000 Krisha.kz listings. Bars: median price per m² by district.",
     tools: ["Python", "BeautifulSoup", "pandas", "seaborn", "scikit-learn"],
     tableName: "Almaty apartments",
     tableData: "10k listings",
@@ -29,10 +30,10 @@ const PROJECTS = [
       labels: ["Medeu", "Bostandyk", "Almaly", "Auezov", "Nauryzbay", "Zhetysu", "Alatau", "Turksib"],
       values: [938, 918, 840, 733, 633, 615, 603, 600]
     },
-    overview: "A real estate market analysis of Almaty based on data I collected myself from Krisha.kz, the largest real estate website in Kazakhstan.",
+    overview: "A team analysis of the Almaty housing market based on data our team collected from Krisha.kz, the largest real estate website in Kazakhstan.",
     question: "How much do apartments cost on the secondary housing market in Almaty, and which characteristics (district, floor area, number of rooms, building year, floor) drive the price? How well can the price be predicted?",
     dataset: {
-      source: "Krisha.kz, apartments for sale in Almaty, collected with my own scraper",
+      source: "Krisha.kz, apartments for sale in Almaty, collected with our team's scraper",
       rows: "10,000 listings in the raw file; 9,129 after cleaning",
       columns: "9 (title, price, address, district, building year, rooms, floor area, floor, number of floors)",
       row: "One listing"
@@ -47,7 +48,7 @@ const PROJECTS = [
       "The random forest predicts price with R² = 0.88 on log price and a typical error of about 13%, better than linear regression (R² = 0.82, about 17%)."
     ],
     image: { src: "img/krisha_price_per_m2.png", alt: "Bar chart of median price per square metre by Almaty district." },
-    learned: "How much data cleaning decisions affect the result: before cleaning, prices were text, some floors were impossible and almost 200 listings were duplicates. Comparing districts by price per m² gives a fairer picture than comparing total prices.",
+    learned: "Working on the cleaning, I saw how much cleaning decisions affect the result: before cleaning, prices were text, some floors were impossible and almost 200 listings were duplicates. Comparing districts by price per m² gives a fairer picture than comparing total prices.",
     links: {
       github: "https://github.com/danabelgibek/krishakz",
       notebook: "https://github.com/danabelgibek/krishakz/blob/main/almaty_real_estate_eda.ipynb",
@@ -138,7 +139,8 @@ const PROJECTS = [
     id: "cruise",
     color: "#2a9d8f",
     title: "Cruise Market Analysis",
-    short: "5,053 cruise offers I scraped. Line: median price per night by month.",
+    team: "Team project. My role: feature engineering: date features (month, day of week, weekend flag, season, cyclic month encoding), price per night and price segments.",
+    short: "Team project: 5,053 cruise offers. Line: median price per night by month.",
     tools: ["Python", "BeautifulSoup", "pandas", "seaborn", "Tableau"],
     tableName: "Cruise market",
     tableData: "5,053 cruises",
@@ -149,17 +151,17 @@ const PROJECTS = [
       labels: ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"],
       values: [102, 105, 118, 111, 106, 120, 130, 124, 120, 113, 100, 113]
     },
-    overview: "I collected cruise offers from center.cruises, cleaned and translated them, created features such as price per night, season, region and price segment, and explored how prices differ across the market. I also built a Tableau dashboard.",
+    overview: "Our team collected cruise offers from center.cruises, cleaned and translated them, created new features and explored how prices differ across the market, with a Tableau dashboard. My price segments: Budget (under €100 per night), Mid-range (€100–250) and Luxury (above €250).",
     question: "How do cruise prices differ between companies, seasons and regions, and how does trip length relate to price?",
     dataset: {
-      source: "center.cruises (sea cruises), collected with my own scraper",
+      source: "center.cruises (sea cruises), collected with our team's scraper",
       rows: "5,053 cruise offers from 9 companies, departures April 2026 – April 2027",
       columns: "32",
       row: "One cruise offer"
     },
     cleaning: "Dates converted from Russian text, prices and durations converted to numbers, cruise names translated to English.",
     eda: "Distributions, comparisons by company, season and region, correlations and hypothesis tests.",
-    methods: "Feature engineering (price per night, price segment, season, region, number of ports), exploratory analysis and a Tableau dashboard.",
+    methods: "Feature engineering, exploratory analysis and a Tableau dashboard. Price per night makes cruises of different lengths comparable: a 10-night cruise for €500 is cheaper per night than a 2-night cruise for €200. Cyclic month features tell a model that December and January are close in time, not 11 months apart.",
     findings: [
       "Results below are for cruises under €1,000 only (4,914 offers).",
       "The median cruise costs €705 for 7 nights, about €113 per night.",
@@ -171,7 +173,7 @@ const PROJECTS = [
       "Machine learning results are not shown, because some features were calculated from the price on the whole dataset, including the test set (data leakage)."
     ],
     image: null,
-    learned: "To check the range of every variable right after parsing: a maximum price of exactly €999 was the sign of a parsing error. Features calculated from the target must use only the training data.",
+    learned: "How to turn raw columns into features that carry business meaning, such as seasons, weekend departures and price per night. Looking back at the project, I also learned to check the range of every variable right after parsing: a maximum price of exactly €999 was the sign of a parsing error.",
     links: {
       github: "https://github.com/danabelgibek/cruise-market-analysis",
       notebook: "https://github.com/danabelgibek/cruise-market-analysis/tree/main/notebooks",
@@ -182,6 +184,7 @@ const PROJECTS = [
     id: "volleyball",
     color: "#e9c46a",
     title: "Volleyball Competition Database",
+    team: "Team project. My role: the relational schema (ER diagram) and normalization from 1NF to 3NF.",
     short: "A 12-table PostgreSQL database in 3NF with 30 queries.",
     tools: ["PostgreSQL", "SQL", "ER modelling"],
     tableName: "Volleyball DB",
@@ -191,7 +194,7 @@ const PROJECTS = [
       type: "er",
       tables: ["Tournament", "Match", "Team", "Player", "Referee", "Venue"]
     },
-    overview: "Design and implementation of a database for tournaments, venues, teams, coaches, players, referees, matches, set scores and sponsorships.",
+    overview: "A team project: design and implementation of a database for tournaments, venues, teams, coaches, players, referees, matches, set scores and sponsorships.",
     question: "How should competition data be stored so that it stays consistent and is easy to query?",
     dataset: {
       source: "Sample data written for the project",
@@ -217,13 +220,14 @@ const PROJECTS = [
     id: "mama",
     color: "#6a994e",
     title: "Mama Care (Buildathon)",
-    short: "A companion app for mothers, built at Women Who AI x Lovable Buildathon, Almaty.",
+    team: "Team project. The idea of the app was mine; we built it together as a team.",
+    short: "Team project at Women Who AI x Lovable Buildathon, Almaty. A companion app for mothers; the idea was mine.",
     tools: ["Lovable", "AI-assisted development"],
     tableName: "Mama Care",
     tableData: "Buildathon",
     tableResult: "Live app",
     chart: { type: "phone" },
-    overview: "A digital companion for mothers that brings health tracking, self-care and personal support into one place, including Jaqynym, a companion that gives tailored recommendations. Built at the Women Who AI x Lovable Buildathon in Almaty (November 2026).",
+    overview: "A digital companion for mothers that brings health tracking, self-care and personal support into one place, including Jaqynym, a companion that gives tailored recommendations. Built by our team at the Women Who AI x Lovable Buildathon in Almaty (November 2026); the idea of the app was mine.",
     question: "How can one app make everyday care easier for mothers, for both physical health and emotional well-being?",
     dataset: null,
     cleaning: null,
@@ -233,7 +237,7 @@ const PROJECTS = [
       "A working app with four parts: an overview dashboard, health tracking, self-care and the Jaqynym companion."
     ],
     image: { src: "img/mama_overview.png", alt: "Screenshot of the Mama Care overview screen." },
-    learned: "How to turn an idea into a working product in one day and present it to a jury.",
+    learned: "How to turn my own idea into a working product together with a team in one day.",
     links: {
       github: "https://github.com/danabelgibek/mama",
       live: "https://mama-care-app.lovable.app"

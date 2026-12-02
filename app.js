@@ -238,6 +238,7 @@
       <header class="p-head" style="--c:${p.color}">
         <h2 id="project-title">${p.title}</h2>
         <p class="p-tools">${p.tools.join(", ")}</p>
+        ${p.team ? `<p class="p-team">${p.team}</p>` : `<p class="p-team">Individual project.</p>`}
         <p class="p-overview">${p.overview}</p>
       </header>
       <div class="p-grid">
